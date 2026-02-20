@@ -1544,9 +1544,12 @@ tr.today .hours-time { color: var(--gold); font-weight: 600; }
   .hero__left { padding: 64px 40px; }
   .about-split { grid-template-columns: 1fr; gap: 40px; }
   .footer__grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .gallery-masonry { columns: 2; }
   .masonry-grid { columns: 2; }
   .contact-grid { grid-template-columns: 1fr; gap: 48px; }
   .team-grid { grid-template-columns: 1fr 1fr; }
+  .packages-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 768px) {
