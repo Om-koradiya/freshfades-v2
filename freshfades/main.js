@@ -136,7 +136,7 @@ if (hamburger && mobileMenu) {
   if (!form) return;
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const btn = form.querySelector('.btn--primary');
+    const btn = form.querySelector('.form-submit');
     btn.textContent = 'Message Sent!';
     btn.style.background = '#22c55e';
     btn.style.borderColor = '#22c55e';
