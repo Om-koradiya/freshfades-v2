@@ -141,7 +141,7 @@ if (hamburger && mobileMenu) {
     btn.style.background = '#22c55e';
     btn.style.borderColor = '#22c55e';
     setTimeout(() => {
-      btn.textContent = 'Send Request';
+      btn.textContent = 'Book Your Appointment';
       btn.style.background = '';
       btn.style.borderColor = '';
       form.reset();
