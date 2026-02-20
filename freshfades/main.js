@@ -54,8 +54,8 @@ if (hamburger && mobileMenu) {
 
 // ── Gallery filters + lightbox ──────────────────────────────
 (function initGallery() {
-  const filters = document.querySelectorAll('.gallery-filter');
-  const items   = document.querySelectorAll('.masonry-item');
+  const filters = document.querySelectorAll('.gallery-filter-btn');
+  const items   = document.querySelectorAll('.gallery-item');
   if (!filters.length) return;
 
   filters.forEach(btn => {
@@ -64,7 +64,7 @@ if (hamburger && mobileMenu) {
       btn.classList.add('active');
       const cat = btn.dataset.filter;
       items.forEach(item => {
-        if (cat === 'all' || item.dataset.cat === cat) {
+        if (cat === 'all' || item.dataset.category === cat) {
           item.style.display = '';
         } else {
           item.style.display = 'none';
@@ -74,12 +74,12 @@ if (hamburger && mobileMenu) {
   });
 
   // Lightbox
-  const lb      = document.getElementById('lightbox');
-  const lbImg   = document.getElementById('lightbox-img');
-  const lbClose = document.getElementById('lightbox-close');
-  const lbPrev  = document.getElementById('lightbox-prev');
-  const lbNext  = document.getElementById('lightbox-next');
-  if (!lb) return;
+  const lb      = document.querySelector('.lightbox');
+  const lbImg   = lb ? lb.querySelector('.lightbox__img') : null;
+  const lbClose = lb ? lb.querySelector('.lightbox__close') : null;
+  const lbPrev  = lb ? lb.querySelector('.lightbox__arrow--prev') : null;
+  const lbNext  = lb ? lb.querySelector('.lightbox__arrow--next') : null;
+  if (!lb || !lbImg) return;
 
   let currentIndex = 0;
   const galleryImgs = [];
@@ -106,9 +106,9 @@ if (hamburger && mobileMenu) {
     lbImg.src = galleryImgs[currentIndex].src;
   }
 
-  lbClose.addEventListener('click', closeLightbox);
-  lbPrev.addEventListener('click', () => navigate(-1));
-  lbNext.addEventListener('click', () => navigate(1));
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (lbPrev)  lbPrev.addEventListener('click', () => navigate(-1));
+  if (lbNext)  lbNext.addEventListener('click', () => navigate(1));
   lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
   document.addEventListener('keydown', e => {
     if (!lb.classList.contains('open')) return;
