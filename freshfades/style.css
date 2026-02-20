@@ -1558,9 +1558,11 @@ tr.today .hours-time { color: var(--gold); font-weight: 600; }
   .nav__hamburger { display: flex; }
   .services-grid { grid-template-columns: 1fr; }
   .reviews-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
   .values-grid { grid-template-columns: 1fr; }
   .team-grid { grid-template-columns: 1fr; }
   .footer__grid { grid-template-columns: 1fr; }
+  .gallery-masonry { columns: 1; }
   .masonry-grid { columns: 1; }
   .form-row { grid-template-columns: 1fr; }
   .hero__left { padding: 48px 24px; }
@@ -1568,6 +1570,7 @@ tr.today .hours-time { color: var(--gold); font-weight: 600; }
   .booking-cta { padding: 80px 24px; }
   .stats-bar__inner { flex-direction: column; gap: 12px; text-align: center; }
   .testimonials-stats__inner { gap: 32px; }
+  .booking-banner { flex-direction: column; text-align: center; padding: 32px 24px; }
 }
 
 @media (max-width: 480px) {
